@@ -178,3 +178,22 @@ html.js .nav.hide:not(:has(:focus-visible)){translate:0 calc(-100% - 24px)}
         left: 0;
     }
 }
+/* capa em telas largas: mesma composição do notebook, centralizada */
+@media (min-width:900px){
+ .hero{--f:min(100vw,1360px);--m:calc((100% - var(--f)) / 2);height:clamp(640px,100svh,max(680px,calc(var(--f) * .6)))}
+ .hr-copy{left:max(22px,calc(var(--m) + var(--f) * .056));top:39%}
+ .hero h1{font-size:calc(var(--f) * .059)}
+ .hr-photo{left:calc(var(--m) + var(--f) * .58)}
+ .hr-cards{right:max(22px,calc(var(--m) + var(--f) * .07))}
+ .hr-name{font-size:calc(var(--f) * .15)}
+}
+
+/* monitores grandes: site mais largo */
+@media (min-width:1600px){
+ :root{--width:calc(1440px + 2 * var(--pad))}
+ .hero{--f:min(100vw,1720px)}
+ .nav{width:min(1476px,100% - 2 * var(--pad) + 36px)}
+ .about-grid{max-width:var(--width)}
+ .method:after,.results:after,.intake:after,.faq:after{left:max(var(--pad),calc(50% - 720px));right:max(var(--pad),calc(50% - 720px))}
+ .foot:before{margin-inline:max(var(--pad),calc(50% - 720px))}
+}
