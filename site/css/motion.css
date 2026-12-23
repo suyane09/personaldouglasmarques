@@ -21,26 +21,14 @@
  html.motion .hr-name,html.motion .hr-photo{translate:0 var(--py,0px)}
  html.motion .about-photo{overflow:hidden;overflow:clip}
  html.motion .about-photo img{translate:0 var(--py,0px);scale:1.07}
- html.motion .plans{background:var(--ink);overflow:hidden;overflow:clip}
- html.motion .plans:before{content:"";position:absolute;z-index:-1;inset:-72px 0;translate:0 var(--py,0px);pointer-events:none;background:linear-gradient(#010101 10%,#010101a6 50%,#010101 90%),url(../img/academia.webp) center/cover}
-
  /* emenda entre a faixa grafite e as seções pretas */
  .method{isolation:isolate}
  .method:before,.method:after{content:"";display:block!important;position:absolute;left:0;right:0;height:clamp(48px,7vw,104px);z-index:-1;pointer-events:none}
  .method:before{top:0;background:linear-gradient(#010101,#01010100)}
  .method:after{bottom:0;background:linear-gradient(#01010100,#010101)}
 
- /* liquid glass: um brilho que passa uma vez na entrada */
- .plans .plan:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 42%,#ffffff17 50%,transparent 58%) 100% 0/300% 100% no-repeat}
- .plans .plan.glint:before{animation:glint 1.5s var(--ease) var(--d,0ms)}
- @keyframes glint{0%{opacity:0;background-position:100% 0}20%{opacity:1}80%{opacity:1}100%{opacity:0;background-position:0 0}}
-
- /* com mouse: reflexo acompanha o ponteiro e o card sobe de leve */
+ /* liquid glass: com mouse, o card da capa sobe de leve e o reflexo acompanha */
  @media (hover:hover) and (pointer:fine){
-  .plans .plan:not(.rv){transition:border-color .2s,background-color .2s,translate .6s var(--ease)}
-  .plans .plan:not(.rv):hover{translate:0 -4px}
-  .plans .plan:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),#ffffff14,transparent 70%)}
-  .plans .plan:hover:after{opacity:1}
   .hr-cards li{transition:translate .6s var(--ease)}
   .hr-cards li:hover{translate:0 -4px}
   .hr-cards li:after{background:radial-gradient(120% 70% at var(--mx,12%) var(--my,-12%),#ffffff2e,transparent 62%)}

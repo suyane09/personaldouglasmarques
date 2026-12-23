@@ -33,17 +33,17 @@
   if (hero) { split(hero); lines(hero); }
 
   /* ---------- entradas ---------- */
-  const titles = $$("main h2");
+  const titles = $$("main h2:not(.pc-title)"); // o título dos planos fica inteiro atrás do vidro
   titles.forEach(t => { split(t); t.classList.add("tr"); });
   const items = $$([
     ".head p", ".about-copy > :not(h2)", ".about-photo", ".serv-head .btn", ".serv-grid li", ".steps li",
-    ".cf", ".plans .plan", ".plan-decision", ".plans .fine", ".year", ".wizard",
+    ".cf", ".pc", ".pc-after", ".pricing .fine", ".year", ".wizard",
     "#contato", ".faq details", ".foot-top > *"
   ].join(","));
   items.forEach(n => n.classList.add("rv"));
 
   function done(node) {
-    node.classList.remove("rv", "in", "glint");
+    node.classList.remove("rv", "in");
     node.style.removeProperty("--d");
   }
   function show(node, delay = 0) {
@@ -52,7 +52,8 @@
     if (!node.classList.contains("rv") || node.classList.contains("in")) return;
     node.style.setProperty("--d", delay + "ms");
     node.classList.add("in");
-    if (node.classList.contains("plan")) node.classList.add("glint");
+    // Os três planos entram juntos, um depois do outro (inclusive os fora da tela no celular).
+    if (node.classList.contains("pc")) $$(".pc.rv:not(.in)").forEach((card, i) => show(card, delay + (i + 1) * 160));
     setTimeout(done, delay + 1600, node);
   }
   const seen = new IntersectionObserver(entries => {
@@ -77,7 +78,7 @@
     { area: $(".hero"), el: $(".hr-name"), move: (d, r) => Math.max(0, -r.top) * .22 },
     { area: $(".hero"), el: $(".hr-photo"), move: (d, r) => Math.max(0, -r.top) * .07 },
     { area: $(".about-photo"), el: $(".about-photo img"), move: (d, r) => clamp(d * -.06, r.height * .03) },
-    { area: $(".plans"), el: $(".plans"), move: d => clamp(d * -.07, 68) }
+    { area: $(".pricing"), el: $(".pc-title"), move: d => clamp(d * -.05, 18) }
   ].filter(l => l.area && l.el);
   const near = new Set();
   let frame = 0;
@@ -103,7 +104,7 @@
 
   /* ---------- reflexo nos cards de vidro ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    $$(".plans .plan, .hr-cards li").forEach(card => {
+    $$(".pc, .hr-cards li").forEach(card => {
       card.addEventListener("pointermove", e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", e.clientX - r.left + "px");

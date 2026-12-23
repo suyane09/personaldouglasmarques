@@ -28,10 +28,11 @@
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/redesign.css">
 <link rel="stylesheet" href="css/coverflow.css">
+<link rel="stylesheet" href="css/plans.css">
 <link rel="stylesheet" href="css/motion.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Douglas Marques","jobTitle":"Personal Trainer","telephone":"+55 82 99997-1804","sameAs":["https://instagram.com/personaldouglasmarques"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Formação em Educação Física"},{"@type":"EducationalOccupationalCredential","name":"Pós-graduação em Fisiologia do Exercício"}],"identifier":"CREF 004956-G/AL","makesOffer":[{"@type":"Offer","name":"Plano mensal","price":"180","priceCurrency":"BRL"},{"@type":"Offer","name":"Plano trimestral","price":"350","priceCurrency":"BRL"},{"@type":"Offer","name":"Plano anual","price":"950","priceCurrency":"BRL"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso começar mesmo sem experiência?","acceptedAnswer":{"@type":"Answer","text":"Pode. Me conte se é seu primeiro treino ou se está voltando depois de um tempo. Vamos começar pela execução dos movimentos, antes de aumentar a carga."}},{"@type":"Question","name":"Preciso escolher um plano antes de falar com você?","acceptedAnswer":{"@type":"Answer","text":"Não. Você pode fazer a pré-avaliação só com o seu objetivo. A gente conversa sobre sua rotina e escolhe um período que faça sentido para você."}},{"@type":"Question","name":"Onde e em quais horários posso treinar?","acceptedAnswer":{"@type":"Answer","text":"Me diga pelo WhatsApp em quais dias e horários você consegue treinar. Por lá, combinamos o local e confirmamos a disponibilidade."}},{"@type":"Question","name":"Como funciona o pagamento?","acceptedAnswer":{"@type":"Answer","text":"O preço mostrado é o total pelo período escolhido. A gente combina a forma de pagamento pelo WhatsApp. Escolher um plano aqui não gera cobrança."}},{"@type":"Question","name":"Tenho uma dor ou lesão. Como aviso?","acceptedAnswer":{"@type":"Answer","text":"Marque essa opção na pré-avaliação. A mensagem só avisa que você quer conversar sobre o assunto. Antes de começar, busque liberação médica e me conte quais orientações recebeu."}}]}</script>
-<noscript><style>.wizard,.plan-decision,.reco input,.plan-radio,.picked,.burger,#menu,.js-only{display:none!important}</style></noscript>
+<noscript><style>.wizard,.plan-decision,.pc-dots,.plan-radio,.picked,.burger,#menu,.js-only{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -151,55 +152,78 @@
   <dialog id="lightbox" aria-label="Foto ampliada"><img alt=""><button type="button" class="btn btn-sm">Fechar</button></dialog>
 </section>
 
-<section class="plans sec" id="planos">
+<section class="pricing sec" id="planos" aria-labelledby="planos-title">
   <div class="wrap">
-    <div class="head" data-anim="head"><h2>Escolha seu plano</h2><p>Você contrata pelo valor total do período. O equivalente mensal serve só para comparar e não representa parcelamento.</p></div>
-    <div class="plan-list">
-      <fieldset class="reco">
+    <h2 class="pc-title" id="planos-title">Planos</h2>
+    <div class="pc-stage">
+      <svg class="pc-lines" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="pc-line" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset=".62" stop-color="#efff3d" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <g fill="none" stroke="url(#pc-line)"><path d="M0 190C260 250 430 40 640 120S960 250 1200 80" stroke-width="1.5"/><path d="M0 214C280 250 450 80 660 150S980 230 1200 120" stroke-width=".8"/><path d="M80 120C300 40 500 250 760 200S1040 90 1200 160" stroke-width=".8"/></g>
+      </svg>
+      <fieldset class="pc-track">
         <legend class="sr">Escolha a duração do acompanhamento</legend>
-        <div class="plan" data-plan="Mensal" data-nota="Para conhecer meu trabalho antes de escolher um período mais longo." data-preco="180" data-meses="1">
+        <div class="pc" data-plan="Mensal" data-nota="Para conhecer meu trabalho antes de escolher um período mais longo." data-preco="180" data-meses="1">
+          <i class="pc-edge" aria-hidden="true"></i>
           <label>
-            <input class="plan-radio" type="radio" name="prazo" value="Mensal" checked>
-            <span class="plan-info"><strong>Mensal</strong><small>Quero experimentar</small></span>
-            <span class="price">R$&nbsp;180<small>total por 1 mês</small></span>
-            <span class="eq">Equivale a <b>R$&nbsp;180/mês</b></span>
-            <span class="eco">Preço de referência, sem desconto</span>
+            <input class="plan-radio sr" type="radio" name="prazo" value="Mensal">
+            <span class="pc-price">R$&nbsp;180</span>
+            <span class="pc-name">Plano mensal</span>
+            <span class="pc-sub">Quero experimentar</span>
           </label>
-          <ul class="perks" data-perks="Mensal" hidden></ul>
-          <noscript><a href="https://wa.me/5582999971804?text=Oi%2C%20Douglas%21%20Tenho%20interesse%20no%20plano%20mensal%20de%20R%24%20180%20por%201%20m%C3%AAs.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F">Consultar plano mensal no WhatsApp</a></noscript>
+          <ul class="pc-list">
+            <li>Total pago por 1 mês</li>
+            <li>Equivale a R$&nbsp;180 por mês</li>
+            <li>Preço de referência, sem desconto</li>
+            <li>Pagamento combinado pelo WhatsApp</li>
+          </ul>
+          <ul class="pc-list perks" data-perks="Mensal" hidden></ul>
+          <a class="pc-btn" href="https://wa.me/5582999971804?text=Oi%2C%20Douglas!%20Tenho%20interesse%20no%20plano%20mensal%20de%20R%24%20180%20por%201%20m%C3%AAs.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F" target="_blank" rel="noopener noreferrer">Contratar mensal</a>
         </div>
-        <div class="plan" data-plan="Trimestral" data-nota="Três meses para encaixar o treino na rotina e acompanhar os ajustes." data-preco="350" data-meses="3">
+        <div class="pc pc-feat" data-plan="Trimestral" data-nota="Três meses para encaixar o treino na rotina e acompanhar os ajustes." data-preco="350" data-meses="3">
+          <i class="pc-edge" aria-hidden="true"></i>
           <label>
-            <input class="plan-radio" type="radio" name="prazo" value="Trimestral">
-            <span class="plan-info"><strong>Trimestral</strong><small>Quero alguns meses</small></span>
-            <span class="price">R$&nbsp;350<small>total por 3 meses</small></span>
-            <span class="eq">Equivale a <b>R$&nbsp;116,67/mês</b></span>
-            <span class="eco">Economia de R$&nbsp;190 (35%)</span>
+            <input class="plan-radio sr" type="radio" name="prazo" value="Trimestral" checked>
+            <span class="pc-price">R$&nbsp;350</span>
+            <span class="pc-name">Plano trimestral</span>
+            <span class="pc-sub">Quero alguns meses</span>
           </label>
-          <ul class="perks" data-perks="Trimestral" hidden></ul>
-          <noscript><a href="https://wa.me/5582999971804?text=Oi%2C%20Douglas%21%20Tenho%20interesse%20no%20plano%20trimestral%20de%20R%24%20350%20por%203%20meses.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F">Consultar plano trimestral no WhatsApp</a></noscript>
+          <ul class="pc-list">
+            <li>Total pago por 3 meses</li>
+            <li>Equivale a R$&nbsp;116,67 por mês</li>
+            <li class="pc-eco">Economia de R$&nbsp;190 (35%)</li>
+            <li>Pagamento combinado pelo WhatsApp</li>
+          </ul>
+          <ul class="pc-list perks" data-perks="Trimestral" hidden></ul>
+          <a class="pc-btn" href="https://wa.me/5582999971804?text=Oi%2C%20Douglas!%20Tenho%20interesse%20no%20plano%20trimestral%20de%20R%24%20350%20por%203%20meses.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F" target="_blank" rel="noopener noreferrer">Contratar trimestral</a>
         </div>
-        <div class="plan best" data-plan="Anual" data-nota="Se você pretende treinar o ano todo, este é o menor custo por mês." data-preco="950" data-meses="12">
+        <div class="pc" data-plan="Anual" data-nota="Se você pretende treinar o ano todo, este é o menor custo por mês." data-preco="950" data-meses="12">
+          <i class="pc-edge" aria-hidden="true"></i>
           <label>
-            <input class="plan-radio" type="radio" name="prazo" value="Anual">
-            <span class="plan-info"><span class="flag">Melhor custo-benefício</span><strong>Anual</strong><small>Quero o ano inteiro</small></span>
-            <span class="price">R$&nbsp;950<small>total por 12 meses</small></span>
-            <span class="eq">Equivale a <b>R$&nbsp;79,17/mês</b></span>
-            <span class="eco">Economia de R$&nbsp;1.210 (56%)</span>
+            <input class="plan-radio sr" type="radio" name="prazo" value="Anual">
+            <span class="pc-price">R$&nbsp;950</span>
+            <span class="pc-name">Plano anual</span>
+            <span class="pc-sub">Quero o ano inteiro</span>
+            <span class="pc-flag">Melhor custo-benefício</span>
           </label>
-          <ul class="perks" data-perks="Anual" hidden></ul>
-          <noscript><a href="https://wa.me/5582999971804?text=Oi%2C%20Douglas%21%20Tenho%20interesse%20no%20plano%20anual%20de%20R%24%20950%20por%2012%20meses.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F">Consultar plano anual no WhatsApp</a></noscript>
+          <ul class="pc-list">
+            <li>Total pago por 12 meses</li>
+            <li>Equivale a R$&nbsp;79,17 por mês</li>
+            <li class="pc-eco">Economia de R$&nbsp;1.210 (56%)</li>
+            <li>Pagamento combinado pelo WhatsApp</li>
+          </ul>
+          <ul class="pc-list perks" data-perks="Anual" hidden></ul>
+          <a class="pc-btn" href="https://wa.me/5582999971804?text=Oi%2C%20Douglas!%20Tenho%20interesse%20no%20plano%20anual%20de%20R%24%20950%20por%2012%20meses.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F" target="_blank" rel="noopener noreferrer">Contratar anual</a>
         </div>
       </fieldset>
-      <div class="plan-decision">
-        <div class="reco-out" id="reco-out" role="status" aria-atomic="true">
-          <h3 id="choice"></h3><p id="plan-note"></p><p id="plan-calc"></p>
-        </div>
-        <a class="btn btn-block" id="plan-whatsapp" href="https://wa.me/5582999971804" target="_blank" rel="noopener noreferrer"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 16.8 2.8 21.5l4.8-1.3A9.5 9.5 0 1 0 4.1 16.8Z"/><path fill="currentColor" stroke="none" d="M8.5 6.9c.5 0 .8.1 1 .6l1 2.2c.2.4-.3 1-.9 1.6.8 1.6 1.8 2.5 3.4 3.2.5-.5 1.1-1.5 1.6-1.3l2.4 1.2c.6.3.2 1.6-.2 2.1-1.2 1.4-3.1 1.1-5.6-.3-2.7-1.5-5.1-4.8-4.8-7 .1-1 .9-2.3 2.1-2.3Z"/></svg> <span id="plan-cta">Continuar no WhatsApp</span></a>
-        <a class="text-link" href="#avaliacao">Incluir meu objetivo na mensagem <svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-      </div>
     </div>
-    <p class="fine">Os descontos comparam cada plano com o mesmo período pago mês a mês. Confirme comigo a forma de pagamento antes de contratar.</p>
+    <div class="pc-dots" aria-label="Ver outro plano"></div>
+    <div class="plan-decision pc-after">
+      <div class="reco-out" id="reco-out" role="status" aria-atomic="true">
+        <p><strong id="choice"></strong> <span id="plan-calc"></span></p><p id="plan-note"></p>
+      </div>
+      <a class="text-link" href="#avaliacao">Incluir meu objetivo na mensagem <svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <p class="fine">Você contrata pelo valor total do período. O equivalente mensal serve só para comparar e não representa parcelamento. Os descontos comparam cada plano com o mesmo período pago mês a mês. Confirme comigo a forma de pagamento antes de contratar.</p>
     <details class="year">
       <summary>Comparar o custo de 12 meses</summary>
       <dl>
@@ -293,6 +317,7 @@
 <script src="js/conteudo.js"></script>
 <script src="js/app.js"></script>
 <script src="js/coverflow.js"></script>
+<script src="js/plans.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>

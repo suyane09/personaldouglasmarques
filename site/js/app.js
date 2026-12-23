@@ -112,23 +112,30 @@
 
   /* ---------- planos e recomendação ---------- */
   const plans = $$("input[name=prazo]");
-  const planLink = $("#plan-whatsapp");
-  const getPlan = () => $("input[name=prazo]:checked").closest(".plan").dataset;
+  const getPlan = () => $("input[name=prazo]:checked").closest(".pc").dataset;
   const cash = n => "R$ " + n.toLocaleString("pt-BR", {maximumFractionDigits:2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2});
   const period = p => p.meses === "1" ? "1 mês" : p.meses + " meses";
   const planText = p => "Tenho interesse no plano " + p.plan.toLowerCase() + " de " + cash(+p.preco) + " por " + period(p) + ".";
   const pick = () => {
     const p = getPlan();
-    const saved = p.meses * plans[0].closest(".plan").dataset.preco - p.preco;
-    $("#choice").textContent = "Plano " + p.plan.toLowerCase();
+    const saved = p.meses * plans[0].closest(".pc").dataset.preco - p.preco;
+    $("#choice").textContent = "Plano " + p.plan.toLowerCase() + " selecionado.";
     $("#plan-note").textContent = p.nota;
     $("#plan-calc").textContent = "Total de " + cash(+p.preco) + " por " + period(p) +
       (saved > 0 ? ". Economia de " + cash(saved) + "." : ".");
-    $("#plan-cta").textContent = "Continuar com o " + p.plan.toLowerCase();
-    planLink.href = waUrl("Oi, Douglas! " + planText(p) + " Como faço para começar?");
-    $$(".plan").forEach(row => row.classList.toggle("pick", row.dataset.plan === p.plan));
+    $$(".pc").forEach(card => card.classList.toggle("pick", card.dataset.plan === p.plan));
   };
-  planLink.addEventListener("click", () => track("clique_whatsapp", { origem: "plano " + getPlan().plan }));
+  const planUrl = p => waUrl("Oi, Douglas! " + planText(p) + " Como faço para começar?");
+  $$(".pc").forEach(card => {
+    const radio = $("input", card), buy = $(".pc-btn", card);
+    buy.href = planUrl(card.dataset);
+    buy.addEventListener("click", () => {
+      radio.checked = true; pick(); includePlan();
+      track("clique_whatsapp", { origem: "plano " + card.dataset.plan });
+    });
+    // O card inteiro seleciona o plano.
+    card.addEventListener("click", e => { if (!e.target.closest("a, label")) radio.click(); });
+  });
 
   /* ---------- pré-avaliação rápida ---------- */
   const form = $("#pre"), err = $("#wiz-err");
@@ -149,7 +156,7 @@
   };
   const preview = () => {
     // Somente o botão de pré-avaliação usa os dados pessoais do formulário.
-    const contactURL = selected ? planLink.href : greeting;
+    const contactURL = selected ? planUrl(selected) : greeting;
     contacts.forEach(a => { if (a.href !== contactURL) a.href = contactURL; });
     $(".picked").hidden = !selected;
     $("#picked-label").textContent = selected ? selected.plan + " · " + cash(+selected.preco) : "";
