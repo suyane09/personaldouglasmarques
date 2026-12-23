@@ -19,9 +19,13 @@ O domínio oficial está em aberto. Quando estiver definido, execute `python3 co
 
 O seletor parte do plano mensal. A pré-avaliação pode ser feita sem plano. Ao escolher um plano ou usar a opção de incluir o objetivo, a mensagem passa a considerar essa escolha. Nome e observação sobre saúde só entram na mensagem da pré-avaliação. O site não efetua cobrança nem envia mensagens sozinho.
 
-Use somente material autorizado e informações confirmadas. As seções opcionais continuam ocultas enquanto os campos necessários não forem preenchidos. O item Resultados do menu depende de um par de imagens.
+Use somente material autorizado e informações confirmadas. As seções opcionais continuam ocultas enquanto os campos necessários não forem preenchidos. O item Resultados do menu e o carrossel dependem da lista `resultados` em `js/conteudo.js` (fotos em `img/resultados`, comportamento em `js/coverflow.js`, visual em `css/coverflow.css`).
 
 Google Analytics está desativado. Com um ID GA4 configurado, o site solicita consentimento. Os eventos próprios são `clique_whatsapp`, `clique_instagram`, `anamnese_envio`, `recomendacao_plano` e `objetivo_escolhido`. Ao ativar o GA4, mantenha a medição automática de links externos desativada para evitar o registro de URLs de mensagens.
+
+## Animações
+
+Entradas na rolagem, títulos, parallax e reflexo dos cards ficam em `js/motion.js` e `css/motion.css`. Com "reduzir movimento" ativado no aparelho, nada disso roda.
 
 ## Vercel
 

@@ -70,25 +70,11 @@
 
   /* ---------- seções condicionais ---------- */
   const filled = value => typeof value === "string" && value.trim().length > 0;
-  const keys = { antesDepois: ["antes", "depois"], depoimentos: ["texto"], galeria: ["src"], modalidades: ["nome","descricao"] };
+  const keys = { resultados: ["src"], depoimentos: ["texto"], galeria: ["src"], modalidades: ["nome","descricao"] };
   const list = k => Array.isArray(C[k]) ? C[k].filter(row => row && keys[k]?.every(field => filled(row[field]))) : [];
   $(".car-btns").hidden = list("depoimentos").length < 2;
 
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-
-  list("antesDepois").forEach((d) => {
-    const who = d.nome || "aluno";
-    const box = el("div", { className: "compare" },
-      el("img", { src: d.depois, alt: `Depois: ${who}`, loading: "lazy" }),
-      el("img", { src: d.antes, alt: `Antes: ${who}`, loading: "lazy", className: "antes" }),
-      el("b", { className: "l", textContent: "Antes" }), el("b", { className: "r", textContent: "Depois" }),
-      el("span", { className: "bar" }));
-    const range = el("input", { type: "range", min: 0, max: 100, value: 50 });
-    range.setAttribute("aria-label", `Comparar antes e depois de ${who}`);
-    range.addEventListener("input", () => box.style.setProperty("--x", range.value + "%"));
-    box.append(range);
-    $("#compare-list").append(el("figure", {}, box, el("figcaption", { textContent: [d.nome, d.legenda].filter(Boolean).join(", ") })));
-  });
 
   const car = $("#carousel");
   list("depoimentos").forEach((d) => car.append(el("figure", {},
@@ -215,21 +201,7 @@
   pick(); preview();
   addEventListener("pageshow", () => { pick(); if (selected) selected = getPlan(); preview(); });
 
-  /* ---------- rolagem ---------- */
-  if ("IntersectionObserver" in window) {
-    if (!reduce) {
-      root.classList.add("anim");
-      const anim = $$("[data-anim]");
-      anim.forEach((n) => [...n.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 5))));
-      const aio = new IntersectionObserver((es) => es.forEach((e) => {
-        // entra quando aparece, ou já está acima da tela (salto por link do menu)
-        if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("in"); aio.unobserve(e.target); }
-      }), { threshold: 0, rootMargin: "0px 0px -10% 0px" });
-      anim.forEach((n) => aio.observe(n));
-    }
-
-  }
-
+  /* ---------- rolagem (animações em js/motion.js) ---------- */
   // No celular a barra tem sua própria linha, fora da área de rolagem.
   const page = $("#page"), bar = $("#bar-cta"), float = $("#float");
   const phone = matchMedia("(max-width: 699px)");

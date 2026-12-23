@@ -27,6 +27,8 @@
 <link rel="preload" href="fonts/inter-display-900.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/redesign.css">
+<link rel="stylesheet" href="css/coverflow.css">
+<link rel="stylesheet" href="css/motion.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Douglas Marques","jobTitle":"Personal Trainer","telephone":"+55 82 99997-1804","sameAs":["https://instagram.com/personaldouglasmarques"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Formação em Educação Física"},{"@type":"EducationalOccupationalCredential","name":"Pós-graduação em Fisiologia do Exercício"}],"identifier":"CREF 004956-G/AL","makesOffer":[{"@type":"Offer","name":"Plano mensal","price":"180","priceCurrency":"BRL"},{"@type":"Offer","name":"Plano trimestral","price":"350","priceCurrency":"BRL"},{"@type":"Offer","name":"Plano anual","price":"950","priceCurrency":"BRL"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso começar mesmo sem experiência?","acceptedAnswer":{"@type":"Answer","text":"Pode. Me conte se é seu primeiro treino ou se está voltando depois de um tempo. Vamos começar pela execução dos movimentos, antes de aumentar a carga."}},{"@type":"Question","name":"Preciso escolher um plano antes de falar com você?","acceptedAnswer":{"@type":"Answer","text":"Não. Você pode fazer a pré-avaliação só com o seu objetivo. A gente conversa sobre sua rotina e escolhe um período que faça sentido para você."}},{"@type":"Question","name":"Onde e em quais horários posso treinar?","acceptedAnswer":{"@type":"Answer","text":"Me diga pelo WhatsApp em quais dias e horários você consegue treinar. Por lá, combinamos o local e confirmamos a disponibilidade."}},{"@type":"Question","name":"Como funciona o pagamento?","acceptedAnswer":{"@type":"Answer","text":"O preço mostrado é o total pelo período escolhido. A gente combina a forma de pagamento pelo WhatsApp. Escolher um plano aqui não gera cobrança."}},{"@type":"Question","name":"Tenho uma dor ou lesão. Como aviso?","acceptedAnswer":{"@type":"Answer","text":"Marque essa opção na pré-avaliação. A mensagem só avisa que você quer conversar sobre o assunto. Antes de começar, busque liberação médica e me conte quais orientações recebeu."}}]}</script>
 <noscript><style>.wizard,.plan-decision,.reco input,.plan-radio,.picked,.burger,#menu,.js-only{display:none!important}</style></noscript>
@@ -51,7 +53,7 @@
     <ul>
       <li><a href="#sobre">Sobre mim</a></li>
       <li><a href="#metodo">Como funciona</a></li>
-      <li data-need="antesDepois" hidden><a href="#resultados">Resultados</a></li>
+      <li data-need="resultados" hidden><a href="#resultados">Resultados</a></li>
       <li><a href="#planos">Planos</a></li>
       <li><a href="#avaliacao">Pré-avaliação</a></li>
       <li><a href="#duvidas">Dúvidas</a></li>
@@ -119,10 +121,18 @@
   </div>
 </section>
 
-<section class="results sec" id="resultados" data-need="antesDepois" hidden>
+<section class="results sec" id="resultados" data-need="resultados" hidden>
   <div class="wrap">
-    <div class="head" data-anim="head"><h2>Antes e depois</h2><p>Arraste a linha para comparar. Cada corpo responde de um jeito.</p></div>
-    <div class="compare-list" id="compare-list"></div>
+    <div class="head" data-anim="head"><h2>Resultados</h2><p>Arraste para o lado para ver cada foto. Cada corpo responde de um jeito.</p></div>
+  </div>
+  <div class="cf" id="coverflow" role="region" aria-roledescription="carrossel" aria-label="Fotos de resultados de alunos">
+    <div class="cf-stage" tabindex="0" aria-label="Use as setas do teclado para trocar de foto"></div>
+    <div class="cf-ctrl">
+      <button type="button" class="cf-arrow" data-cf="-1" aria-label="Foto anterior">‹</button>
+      <div class="cf-dots"></div>
+      <button type="button" class="cf-arrow" data-cf="1" aria-label="Próxima foto">›</button>
+    </div>
+    <p class="sr" role="status"></p>
   </div>
 </section>
 
@@ -282,5 +292,7 @@
 
 <script src="js/conteudo.js"></script>
 <script src="js/app.js"></script>
+<script src="js/coverflow.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>
