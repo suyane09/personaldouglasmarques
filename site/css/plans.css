@@ -1,5 +1,5 @@
 /* Planos: título atrás de três cards de vidro */
-.pricing{--t:clamp(82px,19.5vw,240px);background:#010101;overflow:hidden;overflow:clip}
+.pricing{--t:clamp(82px,19.5vw,240px);background:#050505;overflow:hidden;overflow:clip}
 .pc-title{position:relative;margin:0 auto;padding-top:.06em;font:900 var(--t)/.82 "Inter Hero",Manrope,sans-serif;letter-spacing:-.045em;text-align:center;text-transform:uppercase;white-space:nowrap;
  width:max-content;max-width:100%;color:transparent;background:linear-gradient(180deg,#fff 30%,#d2d2d2 55%,#777 100%);-webkit-background-clip:text;background-clip:text;translate:0 var(--py,0px)}
 .pc-stage{position:relative;max-width:1000px;margin:calc(var(--t) * -.37) auto 0}
@@ -65,7 +65,7 @@
 
 /* entrada: o card sobe e o conteúdo aparece; o card não fica transparente para o vidro não "piscar" */
 @media (prefers-reduced-motion:no-preference){
- .pc.rv{opacity:1;translate:0 64px}
+ .pc.rv{opacity:1;translate:0 40px}
  .pc.rv>*,.pc.rv:before,.pc.rv:after{opacity:0}
  .pc.rv.in{translate:0 0;transition:translate 1.15s var(--ease) var(--d,0ms)}
  .pc.rv.in>*,.pc.rv.in:before,.pc.rv.in:after{opacity:1;transition:opacity .9s var(--ease) var(--d,0ms)}

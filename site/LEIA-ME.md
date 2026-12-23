@@ -14,7 +14,7 @@ O domínio oficial está em aberto. Quando estiver definido, execute `python3 co
 | Preços | Em `index.html`, revise os atributos de cada plano, os valores visíveis, as porcentagens, a comparação anual, os links dos botões e as ofertas no JSON-LD. Visual em `css/plans.css`, carrossel do celular em `js/plans.js` |
 | WhatsApp | Constante `WHATSAPP` em `js/app.js` e número nos links, rodapé e JSON-LD em `index.html` |
 | Fotos e fontes | Pastas `img` e `fonts`. O monograma DM claro está no símbolo SVG de `index.html`. A marca original continua em `img/logo.png` |
-| Cores e espaçamentos | Variáveis no início de `css/styles.css` |
+| Cores, espaçamentos, tipografia e transições | `css/refino.css` (carregado por último) |
 | Resultados, relatos, galeria, modalidades, benefícios, agenda e medição | `js/conteudo.js` |
 
 O seletor parte do plano trimestral, que é o destacado. A pré-avaliação pode ser feita sem plano. Ao escolher um plano ou usar a opção de incluir o objetivo, a mensagem passa a considerar essa escolha. Nome e observação sobre saúde só entram na mensagem da pré-avaliação. O site não efetua cobrança nem envia mensagens sozinho.
