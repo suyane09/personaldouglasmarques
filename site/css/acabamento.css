@@ -1,0 +1,69 @@
+/* Acabamento: proporções, timeline, coverflow, navbar, scrollbar e rodapé. Carregado por último. */
+
+/* capa: foto menor, texto centrado em relação a ela, nome mais legível */
+.hr-name{opacity:.2}
+@media(min-width:900px){
+ .hr-photo{top:auto;bottom:-3%;height:93%}
+ .hr-copy{top:55%;translate:0 -50%}
+}
+@media(max-width:899px){
+ .hr-name{opacity:.22}
+ .hr-photo{width:min(82%,420px)}
+}
+
+/* sobre: foto contida na mesma largura das outras seções */
+@media(min-width:900px){
+ .about.sec{padding-block:var(--sec)}
+ .about-grid{max-width:calc(1200px + 2 * var(--pad));margin-inline:auto;padding-inline:var(--pad);grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--col-gap);align-items:center}
+ .about-photo{width:100%;max-width:440px;justify-self:center;align-self:center}
+ .about-copy{padding:0}
+}
+@media(max-width:899px){.about-photo{width:min(84%,420px);align-self:center}}
+
+/* metodologia: linha do tempo que se preenche na ordem */
+.steps li{position:relative}
+.steps li.on{border-color:#ffffff30}
+.steps li:after{content:"";position:absolute;top:-2px;left:0;right:-40px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .6s linear var(--t,0s)}
+.steps li:last-child:after{right:0}
+.steps h3:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid #ffffff55;transition:background .3s var(--t,0s),border-color .3s var(--t,0s),box-shadow .3s var(--t,0s)}
+.steps li.on:after{transform:none}
+.steps li.on h3:before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 6px #efff3d22}
+@media(min-width:900px){.steps li:nth-child(2){--t:.6s}.steps li:nth-child(3){--t:1.2s}}
+@media(max-width:899px){
+ .steps{gap:0}
+ .steps li:nth-child(n){border:0;border-left:2px solid #ffffff30;padding:0 0 36px 24px}
+ .steps li:last-child{padding-bottom:0}
+ .steps li:after{top:0;bottom:0;left:-2px;right:auto;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+ .steps li:last-child:after{right:auto}
+ .steps h3:before{top:14px;left:-8px}
+}
+
+/* coverflow: cerca de 25% maior */
+.cf{--w:clamp(236px,min(80vw,50svh),425px)}
+@media(min-width:900px){.cf{--w:clamp(290px,calc((100svh - 390px) * .7),425px)}}
+
+/* navbar: some ao descer, volta ao subir */
+.nav,html.js .nav{transition:translate .35s ease}
+html.js .nav.hide:not(:has(:focus-visible)){translate:0 calc(-100% - 24px)}
+
+/* scrollbar fina só no desktop, visível enquanto rola */
+@property --sb{syntax:"<color>";inherits:true;initial-value:transparent}
+@media(min-width:700px) and (hover:hover) and (pointer:fine){
+ html{scrollbar-width:thin;scrollbar-color:var(--sb) transparent;transition:--sb .5s}
+ html.scrolling{--sb:#efff3d99}
+}
+
+/* botões e FAQ */
+.btn,.pc-btn{transition:background .25s,color .25s,border-color .25s,translate .25s}
+@media(hover:hover){.btn:hover{translate:0 -2px}}
+@media(prefers-reduced-motion:no-preference){
+ :root{interpolate-size:allow-keywords}
+ .faq details::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+ .faq details[open]::details-content{block-size:auto}
+}
+
+/* rodapé */
+.foot-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(40px,6vw,72px)}
+.foot-cta p{font:700 clamp(2rem,4vw,3.4rem)/1 var(--head);text-transform:uppercase;color:var(--white);max-width:16em;text-wrap:balance}
+.foot .foot-cta a:hover{color:var(--ink)}
+.foot-giant{margin-top:clamp(32px,5vw,64px);font:700 clamp(2.4rem,13vw,11.5rem)/.9 var(--head);text-transform:uppercase;text-align:center;white-space:nowrap;color:transparent;background:linear-gradient(#fff,#efff3d 55%,#efff3d14);-webkit-background-clip:text;background-clip:text;padding-top:.05em}

@@ -70,25 +70,11 @@
 
   /* ---------- seções condicionais ---------- */
   const filled = value => typeof value === "string" && value.trim().length > 0;
-  const keys = { antesDepois: ["antes", "depois"], depoimentos: ["texto"], galeria: ["src"], modalidades: ["nome","descricao"] };
+  const keys = { resultados: ["src"], depoimentos: ["texto"], galeria: ["src"], modalidades: ["nome","descricao"] };
   const list = k => Array.isArray(C[k]) ? C[k].filter(row => row && keys[k]?.every(field => filled(row[field]))) : [];
   $(".car-btns").hidden = list("depoimentos").length < 2;
 
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-
-  list("antesDepois").forEach((d) => {
-    const who = d.nome || "aluno";
-    const box = el("div", { className: "compare" },
-      el("img", { src: d.depois, alt: `Depois: ${who}`, loading: "lazy" }),
-      el("img", { src: d.antes, alt: `Antes: ${who}`, loading: "lazy", className: "antes" }),
-      el("b", { className: "l", textContent: "Antes" }), el("b", { className: "r", textContent: "Depois" }),
-      el("span", { className: "bar" }));
-    const range = el("input", { type: "range", min: 0, max: 100, value: 50 });
-    range.setAttribute("aria-label", `Comparar antes e depois de ${who}`);
-    range.addEventListener("input", () => box.style.setProperty("--x", range.value + "%"));
-    box.append(range);
-    $("#compare-list").append(el("figure", {}, box, el("figcaption", { textContent: [d.nome, d.legenda].filter(Boolean).join(", ") })));
-  });
 
   const car = $("#carousel");
   list("depoimentos").forEach((d) => car.append(el("figure", {},
@@ -126,23 +112,30 @@
 
   /* ---------- planos e recomendação ---------- */
   const plans = $$("input[name=prazo]");
-  const planLink = $("#plan-whatsapp");
-  const getPlan = () => $("input[name=prazo]:checked").closest(".plan").dataset;
+  const getPlan = () => $("input[name=prazo]:checked").closest(".pc").dataset;
   const cash = n => "R$ " + n.toLocaleString("pt-BR", {maximumFractionDigits:2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2});
   const period = p => p.meses === "1" ? "1 mês" : p.meses + " meses";
   const planText = p => "Tenho interesse no plano " + p.plan.toLowerCase() + " de " + cash(+p.preco) + " por " + period(p) + ".";
   const pick = () => {
     const p = getPlan();
-    const saved = p.meses * plans[0].closest(".plan").dataset.preco - p.preco;
-    $("#choice").textContent = "Plano " + p.plan.toLowerCase();
+    const saved = p.meses * plans[0].closest(".pc").dataset.preco - p.preco;
+    $("#choice").textContent = "Plano " + p.plan.toLowerCase() + " selecionado.";
     $("#plan-note").textContent = p.nota;
     $("#plan-calc").textContent = "Total de " + cash(+p.preco) + " por " + period(p) +
       (saved > 0 ? ". Economia de " + cash(saved) + "." : ".");
-    $("#plan-cta").textContent = "Continuar com o " + p.plan.toLowerCase();
-    planLink.href = waUrl("Oi, Douglas! " + planText(p) + " Como faço para começar?");
-    $$(".plan").forEach(row => row.classList.toggle("pick", row.dataset.plan === p.plan));
+    $$(".pc").forEach(card => card.classList.toggle("pick", card.dataset.plan === p.plan));
   };
-  planLink.addEventListener("click", () => track("clique_whatsapp", { origem: "plano " + getPlan().plan }));
+  const planUrl = p => waUrl("Oi, Douglas! " + planText(p) + " Como faço para começar?");
+  $$(".pc").forEach(card => {
+    const radio = $("input", card), buy = $(".pc-btn", card);
+    buy.href = planUrl(card.dataset);
+    buy.addEventListener("click", () => {
+      radio.checked = true; pick(); includePlan();
+      track("clique_whatsapp", { origem: "plano " + card.dataset.plan });
+    });
+    // O card inteiro seleciona o plano.
+    card.addEventListener("click", e => { if (!e.target.closest("a, label")) radio.click(); });
+  });
 
   /* ---------- pré-avaliação rápida ---------- */
   const form = $("#pre"), err = $("#wiz-err");
@@ -163,7 +156,7 @@
   };
   const preview = () => {
     // Somente o botão de pré-avaliação usa os dados pessoais do formulário.
-    const contactURL = selected ? planLink.href : greeting;
+    const contactURL = selected ? planUrl(selected) : greeting;
     contacts.forEach(a => { if (a.href !== contactURL) a.href = contactURL; });
     $(".picked").hidden = !selected;
     $("#picked-label").textContent = selected ? selected.plan + " · " + cash(+selected.preco) : "";
@@ -215,28 +208,14 @@
   pick(); preview();
   addEventListener("pageshow", () => { pick(); if (selected) selected = getPlan(); preview(); });
 
-  /* ---------- rolagem ---------- */
-  if ("IntersectionObserver" in window) {
-    if (!reduce) {
-      root.classList.add("anim");
-      const anim = $$("[data-anim]");
-      anim.forEach((n) => [...n.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 5))));
-      const aio = new IntersectionObserver((es) => es.forEach((e) => {
-        // entra quando aparece, ou já está acima da tela (salto por link do menu)
-        if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("in"); aio.unobserve(e.target); }
-      }), { threshold: 0, rootMargin: "0px 0px -10% 0px" });
-      anim.forEach((n) => aio.observe(n));
-    }
-
-  }
-
+  /* ---------- rolagem (animações em js/motion.js) ---------- */
   // No celular a barra tem sua própria linha, fora da área de rolagem.
   const page = $("#page"), bar = $("#bar-cta"), float = $("#float");
   const phone = matchMedia("(max-width: 699px)");
   const nav = $("#nav"), links = $$("#menu a"), sections = $$("main > section");
   const prog = $("#prog"), stepsEl = $("#steps"), stepLis = $$("li", stepsEl);
   const actions = $(".hero .actions"), pricing = $("#planos"), faq = $("#duvidas"), footer = $(".foot");
-  let ticking = false;
+  let ticking = false, lastY = 0, idle;
   function onScroll() {
     ticking = false;
     const mobile = phone.matches, scroll = mobile ? page : document.scrollingElement;
@@ -255,6 +234,10 @@
     }
     const line = innerHeight * .68;
     const passed = stepLis.map(li => reduce || li.getBoundingClientRect().top < line);
+    if (y < 80 || Math.abs(y - lastY) > 4) {
+      nav.classList.toggle("hide", y >= 80 && y > lastY && !root.classList.contains("menu-open"));
+      lastY = y;
+    }
     bar.classList.toggle("off", !showBar);
     float.classList.toggle("off", !showFloat);
     prog.style.transform = "scaleX(" + (max > 0 ? Math.max(0, Math.min(1, y / max)) : 0) + ")";
@@ -265,6 +248,12 @@
     });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
+  const busy = () => {
+    root.classList.add("scrolling");
+    clearTimeout(idle);
+    idle = setTimeout(() => root.classList.remove("scrolling"), 900);
+  };
+  addEventListener("scroll", busy, { passive: true });
   addEventListener("scroll", req, { passive: true });
   page.addEventListener("scroll", req, { passive: true });
   addEventListener("resize", req);
