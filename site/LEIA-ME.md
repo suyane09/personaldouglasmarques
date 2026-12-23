@@ -1,0 +1,24 @@
+# Douglas Marques · Personal Trainer
+
+Esta pasta contém o site estático completo, sem dependências de instalação ou compilação. Abra `index.html` ou, nesta pasta, execute `python3 -m http.server` e acesse `http://localhost:8000`. A prévia HTML entregue separadamente é autônoma, não acompanha alterações posteriores e está marcada como não indexável.
+
+## Domínio
+
+O domínio oficial está em aberto. Quando estiver definido, execute `python3 configurar-dominio.py https://seudominio.com.br` nesta pasta com o endereço correto. O comando ajusta a URL canônica, as URLs do Open Graph, o sitemap e o robots.txt. O comando não publica o site.
+
+## Manutenção
+
+| Item | Local |
+|---|---|
+| Conteúdo e perguntas | `index.html`, incluindo os dados estruturados de perguntas frequentes |
+| Preços | Em `index.html`, revise os atributos de cada plano, os valores visíveis, as porcentagens, a comparação anual, os links sem JavaScript e as ofertas no JSON-LD |
+| WhatsApp | Constante `WHATSAPP` em `js/app.js` e número nos links, rodapé e JSON-LD em `index.html` |
+| Fotos e fontes | Pastas `img` e `fonts`. O monograma DM claro está no símbolo SVG de `index.html`. A marca original continua em `img/logo.png` |
+| Cores e espaçamentos | Variáveis no início de `css/styles.css` |
+| Resultados, relatos, galeria, modalidades, benefícios, agenda e medição | `js/conteudo.js` |
+
+O seletor parte do plano mensal. A pré-avaliação pode ser feita sem plano. Ao escolher um plano ou usar a opção de incluir o objetivo, a mensagem passa a considerar essa escolha. Nome e observação sobre saúde só entram na mensagem da pré-avaliação. O site não efetua cobrança nem envia mensagens sozinho.
+
+Use somente material autorizado e informações confirmadas. As seções opcionais continuam ocultas enquanto os campos necessários não forem preenchidos. O item Resultados do menu depende de um par de imagens.
+
+Google Analytics está desativado. Com um ID GA4 configurado, o site solicita consentimento. Os eventos próprios são `clique_whatsapp`, `clique_instagram`, `anamnese_envio`, `recomendacao_plano` e `objetivo_escolhido`. Ao ativar o GA4, mantenha a medição automática de links externos desativada para evitar o registro de URLs de mensagens.
