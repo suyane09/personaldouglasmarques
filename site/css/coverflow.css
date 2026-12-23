@@ -1,0 +1,26 @@
+/* resultados: coverflow */
+.results{overflow:hidden}
+.results .head{text-align:center;margin-inline:auto}
+.results .head h2+p{margin-inline:auto}
+.cf{--w:clamp(224px,min(68vw,40svh),340px);max-width:1200px;margin-inline:auto}
+.cf-stage{position:relative;height:calc(var(--w) * 16 / 9 + 40px);perspective:1300px;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+.cf-stage.drag{cursor:grabbing}
+.cf-card{position:absolute;top:20px;left:50%;width:var(--w);aspect-ratio:9/16;margin:0 0 0 calc(var(--w) / -2);border-radius:20px;overflow:hidden;background:#0c0d09;border:1px solid #ffffff1f;box-shadow:0 24px 50px #000b;will-change:transform,opacity}
+.cf-card.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 24px 60px #000c,0 0 60px #efff3d1f}
+/* contain: a foto aparece inteira, sem corte */
+.cf-card img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.cf-card figcaption{position:absolute;inset:auto 0 0;padding:28px 16px 14px;background:linear-gradient(transparent,#000d);font-weight:700;font-size:.9rem;text-align:center}
+.cf-ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;padding-inline:16px}
+.cf-arrow{width:48px;height:48px;flex:none;border-radius:10px;border:1px solid var(--line);background:none;color:var(--white);font-size:1.6rem;line-height:1;cursor:pointer;transition:border-color .2s,color .2s}
+.cf-arrow:hover{border-color:var(--lime);color:var(--lime)}
+.cf-dots{display:flex}
+.cf-dots button{width:32px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.cf-dots button:before{content:"";width:8px;height:8px;border-radius:8px;background:#ffffff4d;transition:width .3s,background .3s}
+.cf-dots button[aria-current]:before{width:24px;background:var(--lime)}
+/* desktop: título, foto e controles na mesma tela */
+@media(min-width:900px){
+.results.sec{padding-block:44px 40px}
+.results .head{margin-bottom:8px}
+.results .head h2+p{max-width:none;margin-top:12px}
+.cf{--w:clamp(236px,calc((100svh - 390px) * .5625),340px)}
+}

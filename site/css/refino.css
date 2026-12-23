@@ -1,0 +1,100 @@
+/* Sistema visual do site: fundo, ritmo, tipografia, alinhamento, transições e vidro. Carregado por último. */
+:root{--ink:#050505;--paper:#050505;--graphite:#111;--mut:#adadad;--line:#ffffff1c;
+ --sec:clamp(72px,8.5vw,120px);--col-gap:clamp(32px,6vw,96px);--r:22px}
+body,.sec,.foot{background-color:var(--ink)}
+.sec{padding-block:var(--sec)}
+.about.sec{padding-block:0}
+
+/* ---------- tipografia ---------- */
+main h2:not(.pc-title),.method h2{font-size:clamp(2.9rem,5.4vw,5.25rem);line-height:.92;letter-spacing:-.005em;max-width:12em;margin:0}
+.head p,.serv-head p,.results .head h2+p{font-size:1.04rem;line-height:1.65;color:var(--mut);max-width:40ch}
+.serv-grid h3{font-size:clamp(2rem,2.9vw,2.6rem)}
+
+/* ---------- alinhamento: uma só grade de 5/7 ---------- */
+.intake-grid,.faq-grid,.serv .wrap{gap:var(--col-gap)}
+@media(min-width:900px){
+ .intake-grid,.faq-grid,.serv .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+ .serv-grid li{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .nav{width:min(1236px,100% - 2 * var(--pad) + 36px)}
+}
+/* fio editorial entre seções, na largura do conteúdo (no lugar das faixas) */
+.method,.results,.intake,.faq{position:relative;border:0}
+.method:after,.results:after,.intake:after,.faq:after{content:"";position:absolute;top:0;height:1px;left:max(var(--pad),calc(50% - 600px));right:max(var(--pad),calc(50% - 600px));background:var(--line)}
+.foot .wrap{border-top:1px solid var(--line);border-image:none}
+.foot{padding-top:0}.foot .wrap{padding-top:64px;border:0}
+.foot-top{position:relative}
+.foot:before{content:"";display:block;height:1px;margin:0 max(var(--pad),calc(50% - 600px));background:var(--line)}
+
+/* ---------- luz: elipses que zeram antes da borda, sem criar emendas ---------- */
+.serv{background-image:radial-gradient(34% 40% at 82% 52%,#ffffff08,#ffffff00 100%)}
+.method{background-image:radial-gradient(42% 48% at 22% 50%,#ffffff0a,#ffffff00 100%)}
+.results{background-image:radial-gradient(34% 40% at 50% 58%,#efff3d0b,#efff3d00 100%)}
+.intake{background-image:radial-gradient(36% 46% at 76% 50%,#ffffff09,#ffffff00 100%)}
+
+/* ---------- capa ---------- */
+.hero,.hero.sec{background:radial-gradient(30% 44% at 61% 40%,#efff3d21,#efff3d00 100%),radial-gradient(46% 48% at 66% 48%,#ffffff0b,#ffffff00 100%),var(--ink)}
+.hero:before,.hero:after{display:none}
+.hr-name{color:#fff;opacity:.075}
+.hr-copy{left:max(22px,var(--pad),calc(50% - 600px));text-shadow:0 1px 16px #0009}
+@media(min-width:900px){
+ /* a foto se dissolve no fundo em vez de terminar em linha reta */
+ .hr-photo{filter:none;-webkit-mask-image:linear-gradient(#000 62%,#0000 84.5%);mask-image:linear-gradient(#000 62%,#0000 84.5%)}
+ .hr-cards{right:max(var(--pad),calc(50% - 600px))}
+}
+@media(max-width:899px){
+ .hr-name{opacity:.09}
+ .hr-copy{left:0}
+}
+
+/* ---------- sobre: a foto entra no fundo pelos três lados livres ---------- */
+.about-photo{-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 72%,#0000 99%);mask-image:linear-gradient(#0000,#000 9%,#000 72%,#0000 99%)}
+@media(min-width:900px){
+ .about-photo{-webkit-mask-image:linear-gradient(90deg,#000 62%,#0000 99%),linear-gradient(#0000,#000 9%,#000 74%,#0000 99%);mask-image:linear-gradient(90deg,#000 62%,#0000 99%),linear-gradient(#0000,#000 9%,#000 74%,#0000 99%);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .about-copy{padding-left:clamp(16px,3vw,56px);align-self:center}
+}
+@media(max-width:899px){
+ .about-copy{padding:12px var(--pad) var(--sec)}
+}
+
+/* ---------- como funciona ---------- */
+.method .head h2{margin-bottom:clamp(40px,5vw,64px)}
+.steps li,.steps li+li{border-top:1px solid #ffffff30}
+.steps li.on{border-color:var(--lime)}
+.steps p{color:var(--mut)}
+
+/* ---------- resultados: título na mesma margem das outras seções ---------- */
+.results .head{text-align:left;margin:0 0 clamp(20px,3vw,32px)}
+.results .head h2+p{margin:16px 0 0}
+.results.sec{padding-block:var(--sec)}
+@media(min-width:900px){
+ .results .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--col-gap);align-items:end}
+ .results .head h2+p{margin:0 0 6px}
+ .results{scroll-margin-top:calc(48px - var(--sec))}
+}
+
+/* ---------- formas ---------- */
+.nav{border-radius:999px;background:#0e0e0e99;box-shadow:inset 0 1px 0 #ffffff17;border-color:#ffffff12}
+.btn,.hero .actions .btn,.nav .btn{border-radius:999px}
+.btn:not(.btn-sm):not(.btn-block){min-height:52px}
+.choices span,.field input,.cf-arrow{border-radius:12px}
+.bubble{border-radius:12px}
+.choices span,.field input{border-color:#ffffff2e}
+@media(max-width:699px){
+ .nav,html.js .nav{background:#0e0e0e;border-radius:999px}
+ html.js:not(.menu-open) .bar-cta:not(.off){background:var(--ink)}
+}
+.consent{background:var(--graphite)}
+
+/* ---------- liquid glass: luz na borda, sem halo nem sombra pesada ---------- */
+.hr-cards li,.hr-cards li:first-child,.hr-cards li+li{border-radius:var(--r)}
+.hr-cards li{background:linear-gradient(160deg,#ffffff17,#ffffff05 45%,#ffffff0a),#0a0a0a73;-webkit-backdrop-filter:blur(20px) saturate(140%) brightness(.8);backdrop-filter:blur(20px) saturate(140%) brightness(.8);box-shadow:inset 0 1px 0 #ffffff2b}
+.pc{box-shadow:none}
+.pc-edge:after{box-shadow:inset 9px 7px 12px -11px #ff9b5280,inset -9px 7px 12px -11px #5aa7ff80,inset 0 1px 0 #ffffff57,inset 0 -16px 22px -18px #ffffff40}
+.pc-lines{opacity:.5}
+.cf-card{box-shadow:none}
+.cf-card.on{border-color:#ffffff80;box-shadow:0 24px 48px -28px #000}
+.float:not(.off){box-shadow:none}
+
+/* âncoras e foco continuam visíveis */
+.about :focus-visible,.method :focus-visible,.faq :focus-visible{outline-color:var(--lime)}
+.pricing .year{border-bottom:0}
