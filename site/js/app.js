@@ -215,7 +215,7 @@
   const nav = $("#nav"), links = $$("#menu a"), sections = $$("main > section");
   const prog = $("#prog"), stepsEl = $("#steps"), stepLis = $$("li", stepsEl);
   const actions = $(".hero .actions"), pricing = $("#planos"), faq = $("#duvidas"), footer = $(".foot");
-  let ticking = false;
+  let ticking = false, lastY = 0, idle;
   function onScroll() {
     ticking = false;
     const mobile = phone.matches, scroll = mobile ? page : document.scrollingElement;
@@ -234,6 +234,10 @@
     }
     const line = innerHeight * .68;
     const passed = stepLis.map(li => reduce || li.getBoundingClientRect().top < line);
+    if (y < 80 || Math.abs(y - lastY) > 4) {
+      nav.classList.toggle("hide", y >= 80 && y > lastY && !root.classList.contains("menu-open"));
+      lastY = y;
+    }
     bar.classList.toggle("off", !showBar);
     float.classList.toggle("off", !showFloat);
     prog.style.transform = "scaleX(" + (max > 0 ? Math.max(0, Math.min(1, y / max)) : 0) + ")";
@@ -244,6 +248,12 @@
     });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
+  const busy = () => {
+    root.classList.add("scrolling");
+    clearTimeout(idle);
+    idle = setTimeout(() => root.classList.remove("scrolling"), 900);
+  };
+  addEventListener("scroll", busy, { passive: true });
   addEventListener("scroll", req, { passive: true });
   page.addEventListener("scroll", req, { passive: true });
   addEventListener("resize", req);
