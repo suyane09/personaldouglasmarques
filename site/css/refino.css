@@ -34,15 +34,14 @@ main h2:not(.pc-title),.method h2{font-size:clamp(2.9rem,5.4vw,5.25rem);line-hei
 /* ---------- capa ---------- */
 .hero,.hero.sec{background:radial-gradient(30% 44% at 61% 40%,#efff3d21,#efff3d00 100%),radial-gradient(46% 48% at 66% 48%,#ffffff0b,#ffffff00 100%),var(--ink)}
 .hero:before,.hero:after{display:none}
-.hr-name{color:#fff;opacity:.075}
-.hr-copy{left:max(22px,var(--pad),calc(50% - 600px));text-shadow:0 1px 16px #0009}
+
 @media(min-width:900px){
  /* a foto se dissolve no fundo em vez de terminar em linha reta */
  .hr-photo{filter:none;-webkit-mask-image:linear-gradient(#000 62%,#0000 84.5%);mask-image:linear-gradient(#000 62%,#0000 84.5%)}
  .hr-cards{right:max(var(--pad),calc(50% - 600px))}
 }
 @media(max-width:899px){
- .hr-name{opacity:.09}
+ 
  .hr-copy{left:0}
 }
 
