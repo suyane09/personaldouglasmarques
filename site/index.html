@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Douglas Marques | Personal Trainer e Treino Individualizado</title>
 <meta name="description" content="Conheça Douglas Marques, personal trainer pós-graduado em Fisiologia do Exercício. Compare os planos e faça sua pré-avaliação pelo WhatsApp.">
-<meta name="theme-color" content="#101113">
+<meta name="theme-color" content="#010101">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
@@ -24,7 +24,9 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-display-900.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/redesign.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Douglas Marques","jobTitle":"Personal Trainer","telephone":"+55 82 99997-1804","sameAs":["https://instagram.com/personaldouglasmarques"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Formação em Educação Física"},{"@type":"EducationalOccupationalCredential","name":"Pós-graduação em Fisiologia do Exercício"}],"identifier":"CREF 004956-G/AL","makesOffer":[{"@type":"Offer","name":"Plano mensal","price":"180","priceCurrency":"BRL"},{"@type":"Offer","name":"Plano trimestral","price":"350","priceCurrency":"BRL"},{"@type":"Offer","name":"Plano anual","price":"950","priceCurrency":"BRL"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso começar mesmo sem experiência?","acceptedAnswer":{"@type":"Answer","text":"Pode. Me conte se é seu primeiro treino ou se está voltando depois de um tempo. Vamos começar pela execução dos movimentos, antes de aumentar a carga."}},{"@type":"Question","name":"Preciso escolher um plano antes de falar com você?","acceptedAnswer":{"@type":"Answer","text":"Não. Você pode fazer a pré-avaliação só com o seu objetivo. A gente conversa sobre sua rotina e escolhe um período que faça sentido para você."}},{"@type":"Question","name":"Onde e em quais horários posso treinar?","acceptedAnswer":{"@type":"Answer","text":"Me diga pelo WhatsApp em quais dias e horários você consegue treinar. Por lá, combinamos o local e confirmamos a disponibilidade."}},{"@type":"Question","name":"Como funciona o pagamento?","acceptedAnswer":{"@type":"Answer","text":"O preço mostrado é o total pelo período escolhido. A gente combina a forma de pagamento pelo WhatsApp. Escolher um plano aqui não gera cobrança."}},{"@type":"Question","name":"Tenho uma dor ou lesão. Como aviso?","acceptedAnswer":{"@type":"Answer","text":"Marque essa opção na pré-avaliação. A mensagem só avisa que você quer conversar sobre o assunto. Antes de começar, busque liberação médica e me conte quais orientações recebeu."}}]}</script>
 <noscript><style>.wizard,.plan-decision,.reco input,.plan-radio,.picked,.burger,#menu,.js-only{display:none!important}</style></noscript>
@@ -37,13 +39,13 @@
 <svg class="defs" aria-hidden="true" width="0" height="0">
   <defs>
     <symbol id="dm" viewBox="20 20 303 216">
-      <path fill="#fafaf6" d="M135 56H167V209L135 234ZM207 110L320 25V234L289 210V87L251 116V178L233 163V130L225 124V163L207 178Z"/>
-      <path fill="#eeff3a" d="M22 24H135L251 114V150L135 57H64ZM26 159L52 109L100 91L36 209ZM26 234L68 199H135V234Z"/>
+      <path fill="#f5f5f2" d="M135 56H167V209L135 234ZM207 110L320 25V234L289 210V87L251 116V178L233 163V130L225 124V163L207 178Z"/>
+      <path fill="#efff3d" d="M22 24H135L251 114V150L135 57H64ZM26 159L52 109L100 91L36 209ZM26 234L68 199H135V234Z"/>
     </symbol>
   </defs>
 </svg>
 <header class="nav" id="nav">
-  <a class="brand" href="#inicio" aria-label="Douglas Marques Personal, início"><svg class="dm" width="64" height="46" viewBox="20 20 303 216" aria-hidden="true"><use href="#dm" width="303" height="216" x="20" y="20"/></svg></a>
+  <a class="brand" href="#inicio" aria-label="Douglas Marques Personal, início"><b aria-hidden="true">Douglas <i>Marques</i></b><svg class="dm" width="64" height="46" viewBox="20 20 303 216" aria-hidden="true"><use href="#dm" width="303" height="216" x="20" y="20"/></svg></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Abrir menu</span></button>
   <nav id="menu" aria-label="Principal">
     <ul>
@@ -61,45 +63,34 @@
 <main id="conteudo" tabindex="-1">
 
 <section class="hero" id="inicio" aria-labelledby="title">
-  <div class="stage">
-    <div class="hero-photo">
-      <img src="img/douglas.webp" srcset="img/douglas-640.webp 640w, img/douglas.webp 1024w" sizes="(max-width: 699px) 100vw, (max-width: 1439px) 54vw, 780px" width="1024" height="1536" alt="Douglas Marques de braços cruzados na academia" fetchpriority="high">
-      <svg class="stripes" viewBox="0 0 512 768" aria-hidden="true">
-        <defs>
-          <clipPath id="fundo">
-            <path d="M0 0H190L199 116L203 166Q203 231 244 258L245 269 233 285Q188 308 168 327Q150 347 137 381L133 410 126 426 97 458 37 526 0 564Z"/>
-            <path d="M435 0H512V400L457 316Q444 297 406 270L383 250 373 226 363 222 359 182Z"/>
-          </clipPath>
-          <linearGradient id="pista" x2="0" y2="1"><stop stop-color="#eeff3a"/><stop offset=".64" stop-color="#eeff3a"/><stop offset="1" stop-color="#eeff3a" stop-opacity="0"/></linearGradient>
-        </defs>
-        <g clip-path="url(#fundo)" fill="url(#pista)">
-          <path d="M322 0h64L65 545H1Z"/><path d="M307 0h3L-11 545h-3Z"/>
-          <path d="M506 0h60L355 360h-60Z"/><path d="M490 0h3L318 300h-3Z"/>
-        </g>
-      </svg>
-    </div>
-    <div class="hero-copy wrap">
-      <p class="role tag">Personal trainer</p>
-      <h1 id="title">Douglas <span>Marques</span></h1>
-      <p class="intro">Saiba o que treinar, qual carga usar e quando avançar. Eu acompanho seu progresso e ajusto o treino com você.</p>
-      <div class="actions">
-        <a class="btn" href="#planos">Ver planos <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        <a class="text-link" href="#avaliacao">Fazer pré-avaliação <svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-      </div>
+  <p class="hr-name" aria-hidden="true"><span>Douglas</span><span>Marques</span></p>
+  <img class="hr-photo" src="img/douglas-hero.webp" srcset="img/douglas-hero-640.webp 640w, img/douglas-hero.webp 1024w" sizes="(max-width:899px) 110vw, 50vw" width="1024" height="1536" alt="Douglas Marques, personal trainer, de braços cruzados" fetchpriority="high">
+  <div class="hr-copy">
+    <p class="hr-role">Personal trainer</p>
+    <h1 id="title">Treine com <br>método</h1>
+    <p class="hr-intro">Evolua de verdade: saiba o que treinar, qual carga usar e quando avançar, com acompanhamento e ajustes.</p>
+    <div class="actions">
+      <a class="btn" href="#planos">Ver planos <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <a class="hr-link" href="#avaliacao">Fazer pré-avaliação</a>
     </div>
   </div>
-  <dl class="cred wrap">
-    <div><dt><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg> Graduação</dt><dd>Educação Física</dd></div>
-    <div><dt><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 7 6-3 6 3-2-7M9.6 9l1.6 1.6 3.4-3.3"/></svg> Pós-graduação</dt><dd>Fisiologia do Exercício</dd></div>
-    <div><dt><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8.5" cy="10.6" r="1.6"/><path d="M5.6 15.3a3.4 3.4 0 0 1 5.8 0M14 10h5m-5 4h3.5"/></svg> Registro profissional</dt><dd>CREF 004956-G/AL</dd></div>
-  </dl>
+  <ul class="hr-cards">
+    <li><strong>CREF</strong><span>004956-G/AL<br>Formado em Educação Física</span></li>
+    <li><strong>Pós</strong><span>Pós-graduado em Fisiologia do Exercício</span></li>
+  </ul>
+</section>
+
+<section class="serv sec" id="objetivos-treino" aria-labelledby="serv-title">
+  <div class="wrap">
+    <div class="serv-head" data-anim="head"><h2 id="serv-title">Treino para<br>o seu objetivo</h2><div><p>O treino parte da sua experiência, da sua rotina e do tempo que você tem.</p><a class="btn" href="#planos">Ver planos <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+    <ul class="serv-grid" data-anim="group"><li><h3>Ganho de <br>massa</h3><p>Acompanhamos a execução das séries para ajustar volume e carga.</p><a href="#avaliacao" data-goal="Ganho de massa">Quero este objetivo <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><h3>Emagreci&shy;mento</h3><p>Força e condicionamento combinados conforme os dias que você tem.</p><a href="#avaliacao" data-goal="Emagrecimento">Quero este objetivo <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><h3>Condicio&shy;namento</h3><p>Mais fôlego para as atividades do seu dia a dia.</p><a href="#avaliacao" data-goal="Condicionamento">Quero este objetivo <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><h3>Começar a <br>treinar</h3><p>Primeiro os movimentos, com atenção à execução de cada exercício.</p><a href="#avaliacao" data-goal="Começar a treinar">Quero este objetivo <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ul>
+  </div>
 </section>
 
 <section class="about sec" id="sobre" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <figure class="about-photo" data-anim="photo"><img src="img/treino.webp" srcset="img/treino-520.webp 520w, img/treino.webp 800w" sizes="(min-width: 900px) 500px, (min-width: 600px) 44vw, 92vw" width="800" height="1200" alt="Douglas Marques treinando bíceps com halter" loading="lazy" decoding="async"></figure>
     <div class="about-copy">
-      <p class="tag">Sobre mim</p>
       <h2 id="about-title">Quando é hora de aumentar a carga?</h2>
       <p class="lead">Antes de mexer no peso, quero saber como foram as últimas repetições. Você manteve o movimento até o fim? Sobrou força para mais uma?</p>
       <p>Minha formação em <strong>Educação Física</strong> e a pós-graduação em <strong>Fisiologia do Exercício</strong> me ajudam a interpretar essas respostas e decidir com você se é hora de avançar ou de trabalhar melhor a execução.</p>
@@ -111,7 +102,6 @@
 <section class="method sec" id="metodo">
   <div class="wrap method-grid">
     <div class="head" data-anim="head">
-      <p class="tag">Como funciona</p>
       <h2>Do primeiro contato ao próximo treino</h2>
     </div>
     <ol class="steps" id="steps" data-anim="group">
@@ -153,7 +143,7 @@
 
 <section class="plans sec" id="planos">
   <div class="wrap">
-    <div class="head" data-anim="head"><p class="tag">Acompanhamento</p><h2>Escolha seu plano</h2></div>
+    <div class="head" data-anim="head"><h2>Escolha seu plano</h2><p>Você contrata pelo valor total do período. O equivalente mensal serve só para comparar e não representa parcelamento.</p></div>
     <div class="plan-list">
       <fieldset class="reco">
         <legend class="sr">Escolha a duração do acompanhamento</legend>
@@ -161,7 +151,9 @@
           <label>
             <input class="plan-radio" type="radio" name="prazo" value="Mensal" checked>
             <span class="plan-info"><strong>Mensal</strong><small>Quero experimentar</small></span>
-            <span class="price">R$&nbsp;180<small>por 1 mês</small></span>
+            <span class="price">R$&nbsp;180<small>total por 1 mês</small></span>
+            <span class="eq">Equivale a <b>R$&nbsp;180/mês</b></span>
+            <span class="eco">Preço de referência, sem desconto</span>
           </label>
           <ul class="perks" data-perks="Mensal" hidden></ul>
           <noscript><a href="https://wa.me/5582999971804?text=Oi%2C%20Douglas%21%20Tenho%20interesse%20no%20plano%20mensal%20de%20R%24%20180%20por%201%20m%C3%AAs.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F">Consultar plano mensal no WhatsApp</a></noscript>
@@ -169,17 +161,21 @@
         <div class="plan" data-plan="Trimestral" data-nota="Três meses para encaixar o treino na rotina e acompanhar os ajustes." data-preco="350" data-meses="3">
           <label>
             <input class="plan-radio" type="radio" name="prazo" value="Trimestral">
-            <span class="plan-info"><strong>Trimestral</strong><span class="save">35% a menos</span><small>Quero alguns meses</small></span>
-            <span class="price">R$&nbsp;350<small>por 3 meses</small></span>
+            <span class="plan-info"><strong>Trimestral</strong><small>Quero alguns meses</small></span>
+            <span class="price">R$&nbsp;350<small>total por 3 meses</small></span>
+            <span class="eq">Equivale a <b>R$&nbsp;116,67/mês</b></span>
+            <span class="eco">Economia de R$&nbsp;190 (35%)</span>
           </label>
           <ul class="perks" data-perks="Trimestral" hidden></ul>
           <noscript><a href="https://wa.me/5582999971804?text=Oi%2C%20Douglas%21%20Tenho%20interesse%20no%20plano%20trimestral%20de%20R%24%20350%20por%203%20meses.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F">Consultar plano trimestral no WhatsApp</a></noscript>
         </div>
-        <div class="plan" data-plan="Anual" data-nota="Se você pretende treinar o ano todo, este é o menor custo por mês." data-preco="950" data-meses="12">
+        <div class="plan best" data-plan="Anual" data-nota="Se você pretende treinar o ano todo, este é o menor custo por mês." data-preco="950" data-meses="12">
           <label>
             <input class="plan-radio" type="radio" name="prazo" value="Anual">
-            <span class="plan-info"><strong>Anual</strong><span class="save">56% a menos</span><small>Quero o ano inteiro</small></span>
-            <span class="price">R$&nbsp;950<small>por 12 meses</small></span>
+            <span class="plan-info"><span class="flag">Melhor custo-benefício</span><strong>Anual</strong><small>Quero o ano inteiro</small></span>
+            <span class="price">R$&nbsp;950<small>total por 12 meses</small></span>
+            <span class="eq">Equivale a <b>R$&nbsp;79,17/mês</b></span>
+            <span class="eco">Economia de R$&nbsp;1.210 (56%)</span>
           </label>
           <ul class="perks" data-perks="Anual" hidden></ul>
           <noscript><a href="https://wa.me/5582999971804?text=Oi%2C%20Douglas%21%20Tenho%20interesse%20no%20plano%20anual%20de%20R%24%20950%20por%2012%20meses.%20Como%20fa%C3%A7o%20para%20come%C3%A7ar%3F">Consultar plano anual no WhatsApp</a></noscript>
@@ -189,7 +185,7 @@
         <div class="reco-out" id="reco-out" role="status" aria-atomic="true">
           <h3 id="choice"></h3><p id="plan-note"></p><p id="plan-calc"></p>
         </div>
-        <a class="btn btn-block" id="plan-whatsapp" href="https://wa.me/5582999971804" target="_blank" rel="noopener noreferrer"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 16.8 2.8 21.5l4.8-1.3A9.5 9.5 0 1 0 4.1 16.8Z"/><path fill="currentColor" stroke="none" d="M8.5 6.9c.5 0 .8.1 1 .6l1 2.2c.2.4-.3 1-.9 1.6.8 1.6 1.8 2.5 3.4 3.2.5-.5 1.1-1.5 1.6-1.3l2.4 1.2c.6.3.2 1.6-.2 2.1-1.2 1.4-3.1 1.1-5.6-.3-2.7-1.5-5.1-4.8-4.8-7 .1-1 .9-2.3 2.1-2.3Z"/></svg> Continuar no WhatsApp</a>
+        <a class="btn btn-block" id="plan-whatsapp" href="https://wa.me/5582999971804" target="_blank" rel="noopener noreferrer"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 16.8 2.8 21.5l4.8-1.3A9.5 9.5 0 1 0 4.1 16.8Z"/><path fill="currentColor" stroke="none" d="M8.5 6.9c.5 0 .8.1 1 .6l1 2.2c.2.4-.3 1-.9 1.6.8 1.6 1.8 2.5 3.4 3.2.5-.5 1.1-1.5 1.6-1.3l2.4 1.2c.6.3.2 1.6-.2 2.1-1.2 1.4-3.1 1.1-5.6-.3-2.7-1.5-5.1-4.8-4.8-7 .1-1 .9-2.3 2.1-2.3Z"/></svg> <span id="plan-cta">Continuar no WhatsApp</span></a>
         <a class="text-link" href="#avaliacao">Incluir meu objetivo na mensagem <svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
       </div>
     </div>
@@ -208,7 +204,6 @@
 <section class="intake sec" id="avaliacao">
   <div class="wrap intake-grid">
     <div class="head" data-anim="head">
-      <p class="tag">Pré-avaliação</p>
       <h2>Qual é o seu objetivo?</h2>
       <p>Se ainda estiver em dúvida sobre o plano, a gente decide pelo WhatsApp.</p>
       <noscript><p><a href="https://wa.me/5582999971804">Fale comigo pelo WhatsApp.</a></p></noscript>

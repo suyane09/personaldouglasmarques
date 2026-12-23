@@ -405,8 +405,4 @@ summary::-webkit-details-marker{display:none}
 }
 
 @media(max-width:699px){.about-copy .text-link{max-width:100%;gap:7px;overflow-wrap:anywhere}}
-@media(prefers-reduced-motion:no-preference){
- .anim [data-anim=head]>*,.anim [data-anim=group]>*,.anim [data-anim=rise]{transition:transform .5s ease,opacity .55s ease;transition-delay:calc(var(--i,0)*65ms)}
- .anim [data-anim]:not(.in):not(:focus-within)>*{transform:translateY(11px);opacity:.78}
-}
 @media(prefers-reduced-motion:reduce){html,.page{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

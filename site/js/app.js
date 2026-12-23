@@ -136,9 +136,9 @@
     const saved = p.meses * plans[0].closest(".plan").dataset.preco - p.preco;
     $("#choice").textContent = "Plano " + p.plan.toLowerCase();
     $("#plan-note").textContent = p.nota;
-    $("#plan-calc").textContent = saved > 0 ?
-      "Média de " + cash(p.preco / p.meses) + " por mês. Você economiza " + cash(saved) + " no período." :
-      "Total de " + cash(+p.preco) + " por um mês.";
+    $("#plan-calc").textContent = "Total de " + cash(+p.preco) + " por " + period(p) +
+      (saved > 0 ? ". Economia de " + cash(saved) + "." : ".");
+    $("#plan-cta").textContent = "Continuar com o " + p.plan.toLowerCase();
     planLink.href = waUrl("Oi, Douglas! " + planText(p) + " Como faço para começar?");
     $$(".plan").forEach(row => row.classList.toggle("pick", row.dataset.plan === p.plan));
   };
@@ -207,6 +207,11 @@
     preview();
     if (e.target.name === "objetivo") track("objetivo_escolhido", { objetivo: e.target.value });
   });
+  $$("[data-goal]").forEach(a => a.addEventListener("click", () => {
+    const r = $$("input[name=objetivo]", form).find(i => i.value === a.dataset.goal);
+    r.checked = true;
+    r.dispatchEvent(new Event("change", { bubbles: true }));
+  }));
   pick(); preview();
   addEventListener("pageshow", () => { pick(); if (selected) selected = getPlan(); preview(); });
 

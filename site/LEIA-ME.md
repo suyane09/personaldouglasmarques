@@ -22,3 +22,7 @@ O seletor parte do plano mensal. A pré-avaliação pode ser feita sem plano. Ao
 Use somente material autorizado e informações confirmadas. As seções opcionais continuam ocultas enquanto os campos necessários não forem preenchidos. O item Resultados do menu depende de um par de imagens.
 
 Google Analytics está desativado. Com um ID GA4 configurado, o site solicita consentimento. Os eventos próprios são `clique_whatsapp`, `clique_instagram`, `anamnese_envio`, `recomendacao_plano` e `objetivo_escolhido`. Ao ativar o GA4, mantenha a medição automática de links externos desativada para evitar o registro de URLs de mensagens.
+
+## Vercel
+
+O Root Directory pode ficar na raiz do repositório (`vercel.json` da raiz) ou em `site` (`site/vercel.json`). No build, `build-seo.mjs` usa `SITE_URL` ou o domínio de produção da Vercel para preencher canonical, Open Graph, robots.txt e sitemap.xml.
